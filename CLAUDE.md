@@ -2,6 +2,8 @@
 
 horicar: GitHub 조직 horilab의 RC카 레포. 집 안을 로봇청소기 정도 속도로 다니는 작은 차를 만들어 카메라로 SLAM을 해 보고, 같은 SLAM을 드론 horibee(`../horibee`, github.com/horilab/horibee)에도 써 본다. 이번에는 회로도와 PCB도 KiCad로 직접 설계한다. 문서는 모두 한국어로 쓴다.
 
+자리 잡을 때까지는 horibee 레포(`../horibee`)에서 연 세션이 이 레포도 맡아 논의하고 문서를 고친다 (2026-12-22 사용자). 이 레포에서 따로 세션을 여는 것은 그 뒤다.
+
 ## 세션을 시작하면
 
 1. [docs/intent.md](docs/intent.md)를 읽는다. 사용자의 의도다. 설계와 검토는 먼저 이 문서와 맞는지 본다.
