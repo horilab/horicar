@@ -7,7 +7,7 @@ horicar: GitHub 조직 horilab의 RC카 레포. 집 안을 로봇청소기 정�
 ## 세션을 시작하면
 
 1. [docs/intent.md](docs/intent.md)를 읽는다. 사용자의 의도다. 설계와 검토는 먼저 이 문서와 맞는지 본다.
-2. [docs/status.md](docs/status.md)를 읽고 지금 단계와 다음 할 일을 확인한다. "더 논의할 것"이 남아 있으면 그것부터 사용자와 이야기한다.
+2. [docs/status.md](docs/status.md)를 읽고 지금 단계와 다음 할 일을 확인한다. "더 논의할 것"이 남아 있으면 그것부터 사용자와 이야기한다. 그 단계에서 그릴 것은 [docs/stages.md](docs/stages.md), 설계는 [docs/design.md](docs/design.md)에 있다.
 3. horibot의 [CLAUDE.md](../horibot/CLAUDE.md)를 읽는다. 이 레포도 그 "작업 방식"과 "문서 쓰는 법"을 따르고, 다른 것만 아래에 적는다.
 
 ## 이 레포만의 규칙 (사용자, 2026-12-22)

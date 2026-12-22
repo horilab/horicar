@@ -1,0 +1,56 @@
+# hardware/를 푸시할 때마다 회로도 PDF, 부품 목록, ERC·DRC 결과, JLCPCB 제작 파일을 만든다.
+# 결과는 GitHub의 Actions 화면에서 그 실행을 열면 아래쪽 Artifacts에 있다.
+name: hardware
+
+on:
+  push:
+    paths: ['hardware/**', '.github/workflows/hardware.yml']
+  pull_request:
+    paths: ['hardware/**', '.github/workflows/hardware.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  main-board:
+    runs-on: ubuntu-24.04
+    container: ghcr.io/inti-cmnb/kicad10_auto:1.9.1  # KiCad 10.0.4, KiBot 1.9.1
+    defaults:
+      run:
+        shell: bash
+    env:
+      SCH: hardware/main-board/main-board.kicad_sch
+      PCB: hardware/main-board/main-board.kicad_pcb
+    steps:
+      - uses: actions/checkout@v7
+
+      # KiCad는 프로젝트를 만들 때 빈 PCB 파일도 만든다. PCB는 부품이 놓인 뒤부터 본다.
+      - name: 무엇이 있는지 보기
+        id: has
+        run: |
+          if [ -f "$SCH" ]; then echo "sch=true" >> "$GITHUB_OUTPUT"; else echo "아직 회로도가 없다"; fi
+          if grep -qs '(footprint ' "$PCB"; then echo "pcb=true" >> "$GITHUB_OUTPUT"; else echo "아직 PCB에 부품이 없다"; fi
+
+      - name: 회로도 PDF와 부품 목록
+        if: ${{ steps.has.outputs.sch == 'true' }}
+        run: kibot -c hardware/kibot.yaml -e "$SCH" -d out -s all schematic_pdf bom_all
+
+      # 앞 단계가 실패해도 뒤 단계를 돌려서 결과를 한 번에 본다.
+      - name: ERC (회로도 검사)
+        if: ${{ !cancelled() && steps.has.outputs.sch == 'true' }}
+        run: kibot -c hardware/kibot.yaml -e "$SCH" -d out -s drc -i
+
+      - name: JLCPCB 제작 파일
+        if: ${{ !cancelled() && steps.has.outputs.pcb == 'true' }}
+        run: kibot -c hardware/kibot.yaml -e "$SCH" -b "$PCB" -d out -s all _JLCPCB_fab _JLCPCB_assembly
+
+      - name: DRC (PCB 검사)
+        if: ${{ !cancelled() && steps.has.outputs.pcb == 'true' }}
+        run: kibot -c hardware/kibot.yaml -e "$SCH" -b "$PCB" -d out -s erc -i
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.has.outputs.sch == 'true' }}
+        with:
+          name: main-board
+          path: out
