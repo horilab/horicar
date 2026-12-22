@@ -3,6 +3,9 @@
 ## 더 논의할 것
 
 - **큰 그림에 horibot도 들어가나.** 드론(horibee)과 이 차에 SLAM을 써 볼 때 팔([horibot](https://github.com/horilab/horibot))도 같은 지도를 쓰는지 사용자에게 묻는다. 답에 따라 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 할 일 5·6·7·8도 다시 쓴다.
+- **우리 보드의 칩과 조립 등급.** ESP32-S3 module은 JLCPCB에서 Standard PCBA로만 조립된다 (부품 페이지, 2026-12-22). 사용자가 고른다.
+  - ESP32-S3 + Standard (추천): 예산 합 31만 ~ 43만 원으로 40만 원을 넘을 수 있다. 핀이 넉넉해 예비 길(디버그 UART, 확장 커넥터)이 다 들어가고 카메라 보드와 같은 칩이다. 주문이 한 번이라 예비 길이 중요하다.
+  - ESP32-C6 + Economic: 25만 ~ 35만 원. GPIO가 23개라 예비 길을 덜어야 한다.
 
 ## 지금 단계: 레포를 만들었다 (2026-12-22)
 
@@ -12,7 +15,7 @@
 
 Fable 1단계가 물은 갈림길 셋은 Claude 추천을 사용자가 받아들였다 (2026-12-22). 매트는 넘지 않는다 ([intent](intent.md)). 차의 눈은 S3Bat + Cam3660 한 벌 더다: PC 쪽 카메라 처리를 드론과 함께 쓰고, Raspberry Pi + USB 카메라는 전원이 몇 배 든다. 배터리는 PCM(보호 회로) 내장 3S 팩과 전용 충전기다 (예: ROBOTIS LB-012 + LBC-010): 보호는 팩 안의 PCM이, 충전은 전용 충전기가 맡으므로 첫 보드에서 충전 회로를 뺀다. ROBOTIS가 XL430을 쓰는 TurtleBot3에 같은 짝을 쓴다 (Fable 1단계 조사). 3S 만충 12.6 V가 XL430 사양 12.0 V를 넘는 것은 2단계에서 따진다. 떨어질 곳은 없는 것 같아 ([intent](intent.md)) 바닥 센서는 첫 보드에 넣지 않고, 나중에 붙일 여유만 둔다.
 
-전체 그림은 Fable에 맡겼다 (설명서 `build/fable/overall/brief.md`, git 밖). 1단계(읽고 묻기)와 2단계(설계)를 마쳤다: `build/fable/overall/design.md`와 그림 넷. Claude(Opus)가 셈과 사실을 다시 확인해 고칠 것을 `review-2.md`에 적었고, 같은 에이전트(`agent.txt`)가 고친다 (2026-12-22). 가장 큰 것은 ESP32-S3 module이 JLCPCB에서 Standard PCBA로만 조립되는 것이다 (보드 크기와 값이 바뀐다). 고친 뒤 사용자에게 단계별로 설명한다.
+전체 그림이 나왔다: `build/fable/overall/design.md`와 그림 넷 (git 밖. Fable이 설계하고 Claude가 셈과 사실을 다시 확인해 고쳤다. 검토는 `review-2.md`, 2026-12-22). 사용자가 위 갈림길을 정하면 정한 것을 이 레포의 문서로 옮기고 단계 0으로 간다.
 
 주문은 맨 끝에 한 번 한다 (사용자, 2026-12-22). 그 대신 주문 전에 도구로 최대한 검증하고(할 일 3의 8단계), 처음 켤 때 보드 위에서 한 단계씩 살릴 수 있게 설계한다: 전원 줄 사이에 꽂고 빼는 점퍼(전원 → 5 V → 3.3 V → MCU), 전압을 잴 test point. 조립은 보통 2장 이상이라 예비 보드가 생긴다 (JLCPCB 조건 확인 필요). Fable 1단계는 전원 연습판을 먼저 주문하기를 권했다: 도구가 못 잡는 실수(실제 부품과 다른 footprint, 조립 방향), 실물 buck의 noise와 열, 한 판의 실수가 전부를 망치는 것 때문이다.
 
