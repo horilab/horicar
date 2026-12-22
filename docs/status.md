@@ -16,5 +16,15 @@ KiCad 10.0.9를 깔았다 (사용자, 2026-12-22). 다른 PC도 같은 10.0 판�
 ## 할 일
 
 1. **레포 구조와 .gitignore (실물 없이).** 하드웨어(KiCad 프로젝트), 펌웨어, 문서, 공용 라이브러리(심볼, 풋프린트)를 나눈 구조와 KiCad에 맞는 .gitignore의 안을 보이고, 허락을 받아 만든다.
-2. **차의 짜임과 첫 보드 (실물 없이).** 뜻 → 숫자로 된 요구(속도, 크기, 한 번에 다니는 시간, 카메라) → 짜임(바퀴, 두뇌, 전원, 카메라, 와이파이) → 부품 차례로 정한다. 첫 보드가 맡을 일은 위 "지금 단계"대로이고, 부품과 제조(업체, 층수)는 이 짜임에서 정한다. 바퀴는 가진 XL430-W250(3개, [horibot hardware.md](https://github.com/horilab/horibot/blob/main/docs/hardware.md#가진-것))을 쓰는 것을 생각하고 있다.
-3. **CI (첫 KiCad 프로젝트가 생긴 뒤).** KiBot + GitHub Actions로 커밋마다 거버, BOM, 회로도 PDF, ERC/DRC 결과를 낸다. 쓰는 KiBot 판이 KiCad 10을 다루는지 확인이 필요하다.
+2. **차의 짜임 (실물 없이).** 뜻 → 숫자로 된 요구(속도, 크기, 한 번에 다니는 시간, 카메라) → 짜임(바퀴, 전원, 카메라, 와이파이) → 부품 차례로 정한다. 바퀴는 가진 XL430-W250(3개, [horibot hardware.md](https://github.com/horilab/horibot/blob/main/docs/hardware.md#가진-것))을 쓰는 것을 생각하고 있다.
+3. **첫 보드를 단계별로 (실물 없이, 주문은 맨 끝).** 첫 보드가 맡을 일은 위 "지금 단계"대로다. 단계마다 Claude 설명 → 사용자가 KiCad에 그림 → Claude 리뷰 → 사용자가 이해하면 다음 단계로 간다 ([CLAUDE.md](../CLAUDE.md)). 단계 안 (Claude, 2026-12-22):
+   0. KiCad 한 바퀴: 배터리 커넥터, 저항, LED. 회로도 → 풋프린트 → PCB 배치와 배선 → DRC → 거버까지 돌려 본다. 주문은 하지 않는다.
+   1. 전원 입력 보호: fuse, 역전압 보호, 스위치.
+   2. 5 V buck converter.
+   3. 3.3 V LDO와 decoupling.
+   4. ESP32-S3 module의 최소 회로: EN/reset, boot와 strapping pin, USB-C. 여기까지면 펌웨어를 올려 LED를 깜빡이는 보드다.
+   5. XL430 half-duplex 통신과 커넥터.
+   6. IMU, 배터리 전압 측정, LED와 버튼.
+   7. 전체 배치와 배선: 전원 길, ground, buck 배치, antenna keep-out.
+   8. 검사(ERC/DRC, 업체 규칙), BOM과 CPL, 마지막 리뷰 → 주문.
+4. **CI (0단계와 같이).** KiBot + GitHub Actions로 단계마다 회로도 PDF, ERC/DRC 결과, 거버가 나오게 한다. 쓰는 KiBot 판이 KiCad 10을 다루는지 확인이 필요하다.
