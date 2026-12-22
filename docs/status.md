@@ -2,7 +2,7 @@
 
 ## 더 논의할 것
 
-- **큰 그림에 horibot도 들어가나.** 드론(horibee)과 이 차에 SLAM을 써 볼 때 팔([horibot](https://github.com/horilab/horibot))도 같은 지도를 쓰는지 사용자에게 묻는다. horibee의 [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)에도 같은 물음이 있다.
+- **큰 그림에 horibot도 들어가나.** 드론(horibee)과 이 차에 SLAM을 써 볼 때 팔([horibot](https://github.com/horilab/horibot))도 같은 지도를 쓰는지 사용자에게 묻는다. 답에 따라 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 할 일 5·6·7·8도 다시 쓴다.
 
 ## 지금 단계: 레포를 만들었다 (2026-12-22)
 
