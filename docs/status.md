@@ -3,19 +3,17 @@
 ## 더 논의할 것
 
 - **큰 그림에 horibot도 들어가나.** 드론(horibee)과 이 차에 SLAM을 써 볼 때 팔([horibot](https://github.com/horilab/horibot))도 같은 지도를 쓰는지 사용자에게 묻는다. 답에 따라 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 할 일 5·6·7·8도 다시 쓴다.
-- **전체 그림(Fable) 2단계 전에 정할 것.** Fable 1단계(읽고 묻기, high)의 짚은 것과 질문은 `build/fable/overall/questions-1.md`(git 밖)에 있다. 사용자가 답한 것(문턱 없음, 가구 밑 안 들어감, 매트 4 cm쯤, 납땜은 피함, 예산, 도구)은 [intent](intent.md)와 아래 "지금 단계"에 적었다. 남은 것:
-  - 매트(4 cm쯤)를 넘어 다닐지. Claude 추천: 첫 판은 넘지 않는다. 볼 caster는 4 cm 턱을 못 넘고, 넘으려면 큰 바퀴와 모든 바퀴 구동이나 무한궤도 같은 다른 차체가 되어 motor가 더 들고, 턱을 넘을 때 카메라가 흔들려 SLAM에 나쁘다. 매트 위는 드론이 본다.
-  - 차의 눈: S3Bat + Cam3660 한 벌 더 (추천, 드론과 같은 눈) / Raspberry Pi + USB 카메라.
-  - 배터리: PCM 내장 3S 팩 + 전용 충전기 (추천, 예: ROBOTIS LB-012 + LBC-010) / RC용 3S LiPo + balance 충전기 / USB-C PD 보조배터리. 보드 위 충전은 첫 보드에서 뺀다.
-  - 바퀴 짜임은 Fable도 differential drive를 유지하는 쪽이다. 회전 속도 상한(카메라 하나짜리 SLAM은 제자리 회전에 약하다)과 두 보드 사이 sync 선을 2단계에 넣는다.
+- **떨어질 곳이 있나.** 현관 단차처럼 차가 떨어질 수 있는 곳이 다니는 범위에 있는지 사용자에게 묻는다. 바닥 센서를 첫 보드에 넣을지, 나중에 붙일 여유만 둘지가 이것으로 갈린다. 답은 Fable 2단계에 이어 보낸다.
 
 ## 지금 단계: 레포를 만들었다 (2026-12-22)
 
 의도는 [intent.md](intent.md)다.
 
-첫 보드의 처음 안은 ESP32-S3 module을 직접 올리는 것이다 (Claude 안을 사용자가 받아들임, 2026-12-22. 공부가 큰 목적이고 조립을 업체에 맡기므로 MCU 둘레 회로까지 한 판에서 배운다). 시작 단계라 전체 그림(Fable)은 이 안에 묶이지 않고 처음부터 다시 본다 (사용자, 2026-12-22). 우리 보드가 두뇌(WiFi, 바퀴 명령, 센서 읽기)와 몸(battery 보호와 전원, XL430과의 half-duplex 통신, USB-C, boot/reset과 strapping pin, IMU, battery 전압, LED·버튼)을 맡는다. camera는 S3Bat + Cam3660을 사서 드론에서처럼 영상만 WiFi로 보내게 하고, camera 회로는 둘째 보드로 미룬다.
+첫 보드의 처음 안은 ESP32-S3 module을 직접 올리는 것이다 (Claude 안을 사용자가 받아들임, 2026-12-22. 공부가 큰 목적이고 조립을 업체에 맡기므로 MCU 둘레 회로까지 한 판에서 배운다). 시작 단계라 전체 그림(Fable)은 이 안에 묶이지 않고 처음부터 다시 본다 (사용자, 2026-12-22). 우리 보드가 두뇌(WiFi, 바퀴 명령, 센서 읽기)와 몸(battery 보호와 전원, XL430과의 half-duplex 통신, USB-C, boot/reset과 strapping pin, IMU, battery 전압, LED·버튼)을 맡는다. camera는 드론과 같은 S3Bat + Cam3660을 한 벌 더 사서 드론에서처럼 영상만 WiFi로 보내게 하고, camera 회로는 둘째 보드로 미룬다.
 
-전체 그림은 Fable에 맡겼다 (설명서 `build/fable/overall/brief.md`, git 밖). 1단계(읽고 묻기)를 마쳤고, 2단계(설계)는 위 "더 논의할 것"의 답을 받은 뒤 같은 에이전트에 넘긴다.
+Fable 1단계가 물은 갈림길 셋은 Claude 추천을 사용자가 받아들였다 (2026-12-22). 매트는 넘지 않는다 ([intent](intent.md)). 차의 눈은 S3Bat + Cam3660 한 벌 더다: PC 쪽 카메라 처리를 드론과 함께 쓰고, Raspberry Pi + USB 카메라는 전원이 몇 배 든다. 배터리는 PCM(보호 회로) 내장 3S 팩과 전용 충전기다 (예: ROBOTIS LB-012 + LBC-010): 보호는 팩 안의 PCM이, 충전은 전용 충전기가 맡으므로 첫 보드에서 충전 회로를 뺀다. ROBOTIS가 XL430을 쓰는 TurtleBot3에 같은 짝을 쓴다 (Fable 1단계 조사). 3S 만충 12.6 V가 XL430 사양 12.0 V를 넘는 것은 2단계에서 따진다.
+
+전체 그림은 Fable에 맡겼다 (설명서 `build/fable/overall/brief.md`, git 밖). 1단계(읽고 묻기)를 마쳤다. 2단계(설계)에 넘길 사용자 답은 `build/fable/overall/answers-1.md`에 있고, 2단계는 아직 돌리지 않았다 (2026-12-22). 같은 에이전트(`agent.txt`)에 보내고, 이어 갈 수 없으면 그 파일 머리말대로 새 Fable(high)을 띄운다. 결과는 Claude(Opus)가 셈과 사실을 다시 확인한 뒤 사용자에게 단계별로 설명한다.
 
 주문은 맨 끝에 한 번 한다 (사용자, 2026-12-22). 그 대신 주문 전에 도구로 최대한 검증하고(할 일 3의 8단계), 처음 켤 때 보드 위에서 한 단계씩 살릴 수 있게 설계한다: 전원 줄 사이에 꽂고 빼는 점퍼(전원 → 5 V → 3.3 V → MCU), 전압을 잴 test point. 조립은 보통 2장 이상이라 예비 보드가 생긴다 (JLCPCB 조건 확인 필요). Fable 1단계는 전원 연습판을 먼저 주문하기를 권했다: 도구가 못 잡는 실수(실제 부품과 다른 footprint, 조립 방향), 실물 buck의 noise와 열, 한 판의 실수가 전부를 망치는 것 때문이다.
 
