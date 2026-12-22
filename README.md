@@ -10,6 +10,7 @@
 |---|---|
 | [intent.md](docs/intent.md) | 사용자의 의도 |
 | [status.md](docs/status.md) | 지금 단계, 할 일 |
+| [decisions/](docs/decisions/) | 결정 기록 |
 
 문서·코드·테스트·git 규칙은 horibot의 [conventions.md](https://github.com/horilab/horibot/blob/main/docs/conventions.md)를 따른다. 이 레포만의 것은 [CLAUDE.md](CLAUDE.md)에 있다.
 
