@@ -87,7 +87,7 @@
 2. DRC: JLCPCB 규칙([design 2.11])을 넣고 오류 0. 이어지지 않은 줄 0.
 3. footprint를 datasheet와 맞대기: 부품마다 1번 핀 자리, 핀 차례, pad 치수, 핀 사이. JLCPCB·LCSC가 주는 footprint를 먼저 쓴다. 표로 남긴다 (부품, datasheet 쪽, 본 사람).
 4. 가진 부품은 실물로: PCB를 종이에 1:1로 뽑아 XL430 케이블 커넥터, USB-C 케이블, 점퍼선, DC 소켓 선(또는 배터리 플러그)을 대 본다.
-5. 전원 회로 SPICE(ngspice): 입력 보호(거꾸로 물리기, 켤 때 전류), 전압 나누기와 ADC 앞 RC, EN의 RC. buck은 제조사 모델이 ngspice에서 도는지 미확인이라, 안 돌면 datasheet의 식으로 센 값과 제조사 예시 회로를 맞대는 것으로 대신한다.
+5. 전원 회로 SPICE(ngspice): 입력 보호(거꾸로 물리기, 켤 때 전류), 전압 나누기와 ADC 앞 RC, EN의 RC. 부품 모델에 datasheet의 한계값(diode의 `id_max`, MOSFET의 `vgs_max` 같은 것)을 적고 회로도에 글로 `.options warn=1`을 넣으면, 그 값을 넘을 때 시뮬레이터가 알린다 (KiCad 10.0.9에 든 ngspice로 돌려 봄, 2026-12-23). buck은 제조사 모델이 ngspice에서 도는지 미확인이라, 안 돌면 datasheet의 식으로 센 값과 제조사 예시 회로를 맞대는 것으로 대신한다.
 6. 3D: KiCad 3D 보기로 커넥터 방향과 높이를 본다. 보드 꼴(STEP)을 차체 모델에 넣어 구멍, antenna가 나오는 쪽, 윗판 구멍과 J_DXL_L·R, 케이블이 가는 길을 본다.
 7. 전원 줄 따라가기: 회로도에서 배터리 +부터 부품마다 지나는 전류와 등급을 표로 적는다 ([design 2.5]와 견준다).
 8. 핀 계획([design 2.6])과 회로도의 GPIO를 한 줄씩 맞댄다. strapping pin에 달린 것이 없는지 본다.
