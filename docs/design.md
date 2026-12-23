@@ -90,9 +90,9 @@
 ### 1.5 카메라 높이와 방향, 회전 속도 상한
 
 - Cam3660: OV3660, 초점 2.97 mm, 화각 "60°", 최대 30 fps, 초점 20 cm ~ ∞ [확인: CAM]. 센서를 1/5", 화소 1.4 µm로 보면 [가정] 가로 51.5°, 세로 39.8°, 대각 62.2°라 문서의 60°는 대각으로 읽었다. 실제 화각은 camera calibration에서 나온다.
-- **높이 180 mm, 위로 10°.** 까닭: 집 바닥은 무늬가 적고 특징점은 가구와 벽에 있다. 위로 10°면 바닥은 1.03 m 앞부터 보이고 2 m 앞에서 높이 1.33 m까지 보인다 (0°는 0.50 m부터, 0.90 m까지. 20°는 바닥이 보이지 않는다). 가구 밑에 들어가지 않으므로 ([intent](intent.md)) 높이를 막는 것은 기둥의 떨림뿐이다. 카메라 보드가 5.2 g [확인: horibee status]이라 무게 중심은 거의 그대로다.
+- **높이 180 mm, 위로 10°.** 까닭: 집 바닥은 무늬가 적고 특징점은 가구와 벽에 있다. 위로 10°면 바닥은 1.03 m 앞부터 보이고 2 m 앞에서 높이 1.33 m까지 보인다 (0°는 0.50 m부터, 0.90 m까지. 20°는 바닥이 보이지 않는다). 가구 밑에 들어가지 않으므로 ([intent](intent.md)) 높이를 막는 것은 기둥의 떨림뿐이다. 카메라 보드가 5.2 g [확인: horibee design]이라 무게 중심은 거의 그대로다.
 - 기둥에 0 / 10 / 20° 자리를 내어 실제 영상으로 고른다. 기둥은 따로 뽑는 부품이라 높이도 다시 뽑아 바꿀 수 있다.
-- **회전 상한 30°/s (처음 값).** VGA 15 fps [확인: horibee status]에서 프레임 사이 2.0°(화면 폭의 3.9%)다. 노출 20 ms [가정]면 흐림 7.5 px, rolling shutter 읽기 50 ms [가정]면 기울어짐 18.6 px다. 60°/s면 각각 두 배다. 실제 영상으로 SLAM이 버티는 값을 찾아 올리거나 내린다.
+- **회전 상한 30°/s (처음 값).** VGA 15 fps [확인: horibee design]에서 프레임 사이 2.0°(화면 폭의 3.9%)다. 노출 20 ms [가정]면 흐림 7.5 px, rolling shutter 읽기 50 ms [가정]면 기울어짐 18.6 px다. 60°/s면 각각 두 배다. 실제 영상으로 SLAM이 버티는 값을 찾아 올리거나 내린다.
 - 30°/s는 바퀴 속도 ±39 mm/s다. 0.2 m/s로 가면서 돌 때 반지름은 0.38 m부터다. 제자리 90°에 3 s가 걸린다.
 - 경로를 짜는 쪽의 규칙 둘: 제자리 회전은 parallax가 0이라 카메라 하나로는 거리를 셀 수 없다. 되도록 원호로 돈다. 제자리에서 돌 때 차가 쓸고 가는 반지름은 앞 범퍼 모서리까지 129 mm다 (지름 26 cm).
 - 직진 0.2 m/s에서 프레임 사이 이동은 13 mm다.
@@ -279,7 +279,7 @@ VBAT_SW ─┬─ Q3 (DXL_PWR_EN) ∥ JP5 ── DXL_VDD ── J_DXL_L·R·3 (�
 - 셈: 30°/s로 돌 때 시각이 10 ms 어긋나면 화면에서 3.7 px, 1 ms면 0.37 px다. WiFi 도착 시각만으로는 10 ms 안팎이 흔들린다 [가정].
 - **정한 것:** 카메라 보드가 frame마다 `CAM_SYNC` 선을 뒤집는다. 우리 보드는 그 모서리의 시각을 제 시계로 잡는다 (바퀴 값과 IMU 값에 찍는 것과 같은 시계). 우리 보드가 PC에 (frame 번호, 그 시각)을 바퀴·IMU 값과 함께 보낸다. 카메라 보드는 영상에 frame 번호만 붙인다. PC는 번호로 짝을 맞춘다.
 - UART 한 쌍(`CAM_RX`, `CAM_TX`)은 frame 번호를 맞추고 처음 시작을 알리는 데 쓴다. 우리 보드의 WiFi가 틀렸을 때 카메라 보드를 거쳐 PC와 말하는 예비 길이기도 하다.
-- 카메라 보드 쪽 핀: J5의 G8, G9, G10이 카메라가 쓰지 않는 핀이다 [확인: horibee status, CAM]. G8·G9는 UART, G10은 SYNC.
+- 카메라 보드 쪽 핀: J5의 G8, G9, G10이 카메라가 쓰지 않는 핀이다 [확인: horibee design, CAM]. G8·G9는 UART, G10은 SYNC.
 - frame의 어느 순간(노출 시작인지 끝인지)에 선이 뒤집히는지, 펌웨어가 얼마나 늦게 뒤집는지는 재야 안다. 방법: 우리 보드의 LED를 정해진 시각에 켜고 카메라가 그 LED를 찍게 해 어긋남을 잰다 (펌웨어 단계의 일).
 - 바퀴 값은 XL430의 Present Position(4096 pulse/rev)을 두 서보에서 한꺼번에 읽는다 (Sync Read). velocity mode에서 Present Position이 한 바퀴를 넘어 계속 쌓이는지는 [주문 전 재기](stages.md#2-주문-전-재기)에서 본다. 쌓이지 않으면 펌웨어가 넘어감을 센다.
 
@@ -316,7 +316,7 @@ VBAT_SW ─┬─ Q3 (DXL_PWR_EN) ∥ JP5 ── DXL_VDD ── J_DXL_L·R·3 (�
 - J_DXL_L은 왼쪽 변, J_DXL_R은 오른쪽 변에 둔다. 서보의 선이 윗판 구멍으로 올라와 바로 옆 변에 꽂힌다 (1.6). 둘을 한 변에 모으면 반대쪽 서보의 선이 보드 밑이나 위를 가로질러야 한다. 나누면 `DXL_VDD`와 `DXL_DATA`가 보드를 가로지르는데, 그것은 보드 위의 선이라 묶어 둘 것이 없다.
 - XL430 케이블 방향: 커넥터가 한 방향으로만 들어간다. footprint의 1번 핀(GND) 자리를 서보의 커넥터와 맞대 본다 ([주문 전 검증](stages.md#3-주문-전-검증)).
 
-**J_CAM의 핀 차례.** 5 V 옆은 GND다. 한 칸 밀려 꽂아도 5 V가 3.3 V 신호 핀에 바로 닿지 않는다. silkscreen에 핀 이름을 쓴다. S3Bat 쪽은 5VIN 옆이 3V3라 [확인: horibee bom] 꽂기 전에 멀티미터로 본다 ([처음 켜는 순서](stages.md#4-처음-켜는-순서-bring-up)).
+**J_CAM의 핀 차례.** 5 V 옆은 GND다. 한 칸 밀려 꽂아도 5 V가 3.3 V 신호 핀에 바로 닿지 않는다. silkscreen에 핀 이름을 쓴다. S3Bat 쪽은 5VIN 옆이 3V3라 [확인: horibee design] 꽂기 전에 멀티미터로 본다 ([처음 켜는 순서](stages.md#4-처음-켜는-순서-bring-up)).
 
 ### 2.10 점퍼와 test point (처음 켤 때 한 단계씩)
 
@@ -461,4 +461,4 @@ WiFi가 mesh AP를 갈아탈 때 끊길 수 있다. 세 겹으로 막는다.
 | VINS | Wu, Guo, Georgiou, Roumeliotis, "VINS on Wheels", ICRA 2017, doi:10.1109/ICRA.2017.7989603 |
 | BP | Bluepad32가 받는 게임패드 표: https://github.com/ricardoquesada/bluepad32/blob/main/docs/supported_gamepads.md |
 | LC | Coms LC3094 판매 글 (디바이스마트): https://www.devicemart.co.kr/goods/view?no=10826170 |
-| horibee, horibot 문서 | [horibee status](https://github.com/horilab/horibee/blob/main/docs/status.md), [horibee bom](https://github.com/horilab/horibee/blob/main/docs/bom.md), [horibot design](https://github.com/horilab/horibot/blob/main/docs/design.md), [horibot hardware](https://github.com/horilab/horibot/blob/main/docs/hardware.md) |
+| horibee, horibot 문서 | [horibee design](https://github.com/horilab/horibee/blob/main/docs/design.md), [horibee bom](https://github.com/horilab/horibee/blob/main/docs/bom.md), [horibot design](https://github.com/horilab/horibot/blob/main/docs/design.md), [horibot hardware](https://github.com/horilab/horibot/blob/main/docs/hardware.md) |

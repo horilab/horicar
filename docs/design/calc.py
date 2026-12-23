@@ -59,7 +59,7 @@ for tilt in (0, 10, 20):
     top2m = CAM_Z + 2.0 * tan(radians(vfov / 2 + tilt))
     print(f"기울기 +{tilt:2d} deg: 바닥이 {floor:.2f} m 앞부터 보임, 2 m 앞에서 높이 {top2m:.2f} m까지 보임")
 
-FPS = 15.0  # VGA 15~19 fps [horibee status, M5Stack 예제 기록]
+FPS = 15.0  # VGA 평균 15 fps쯤 [horibee design, M5Stack 예제 기록]
 PX_PER_DEG = 640 / hfov
 T_EXP = 0.020  # 노출 [가정: 실내 20 ms]
 T_READ = 0.050  # rolling shutter 읽는 시간 [가정: 50 ms]

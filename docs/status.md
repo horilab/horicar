@@ -2,9 +2,11 @@
 
 ## 더 논의할 것
 
-- **큰 그림에 horibot도 들어가나.** 드론(horibee)과 이 차에 SLAM을 써 볼 때 팔([horibot](https://github.com/horilab/horibot))도 같은 지도를 쓰는지 사용자에게 묻는다. 답에 따라 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 할 일 5·6·7·8도 다시 쓴다.
+- 큰 그림에 horibot도 들어가는지는 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 "더 논의할 것"에서 묻는다.
 
 ## 지금 단계: 단계 0을 시작하기 전 (2026-12-22)
+
+드론 [horibee](https://github.com/horilab/horibee)를 먼저 하고 이 레포는 그다음에 잇는다 (사용자, 2026-12-23: 드론은 부품이 다 와 있다). 드론에서 하는 카메라 영상 받기와 SLAM 방법 고르기는 이 차에도 그대로 쓴다.
 
 설계와 레포 구조를 정했다. 회로도는 아직 없다. [단계](stages.md) 0부터 하나씩 그린다.
 
