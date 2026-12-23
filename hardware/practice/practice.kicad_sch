@@ -617,7 +617,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 			(at 72.39 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -697,7 +697,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 81.28 81.788 90)
 			(hide yes)
 			(show_name no)
@@ -779,7 +779,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 85.09 86.36 0)
 			(hide yes)
 			(show_name no)
