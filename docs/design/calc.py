@@ -20,7 +20,7 @@ def no_load_rpm(v: float) -> float:
 V_TARGET = 0.20  # m/s [요구]
 print("== 1. 바퀴 지름과 속도 ==")
 print(f"무부하 직선: {SLOPE:.2f} rev/min/V, 11.1 V 맞춤값 {no_load_rpm(11.1):.1f} (표 57)")
-for d_mm in (66, 80, 90, 100):
+for d_mm in (66, 80, 90, 100, 120):
     circ = pi * d_mm / 1000
     need = V_TARGET * 60 / circ
     row = [f"D={d_mm:3d} mm  0.2 m/s에 {need:5.1f} rev/min |"]
@@ -206,7 +206,6 @@ print(f"S3 + Standard에서 3장을 더 조립하는 값: ${S3[5][0] - S3[2][0]:
 others = {
     "배터리 Coms LC3095 [디바이스마트 27,060원]": (27060, 27060),
     "충전기 Coms IB703 [디바이스마트 20,020원] + 배송 2,700원": (22720, 22720),
-    "OpenRB-150 하나 더 [ROBOTIS 27,500원] + 배송 3,000원": (30500, 30500),
     "카메라 S3Bat DIP $9.95 + Cam3660 $5.50 + 배송 [배송 미확인]": (30000, 40000),
     "ball caster, O-ring, shunt, 점퍼선, DC 소켓 선, 나사 [값 미확인]": (15000, 25000),
 }

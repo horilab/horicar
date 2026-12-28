@@ -99,7 +99,7 @@
 <text x='876.0' y='290.0' font-size='12' text-anchor='start' fill='#111' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif'>무게 중심 (셈: 축 앞 18.6, 높이 47.5)</text>
 <circle cx='860.0' cy='310.0' r='9.0' fill='#fff' stroke='#c0392b' stroke-width='1.4'/>
 <text x='860.0' y='314.0' font-size='11' text-anchor='middle' fill='#c0392b' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif' font-weight='bold'>11</text>
-<text x='876.0' y='314.0' font-size='12' text-anchor='start' fill='#111' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif'>배터리 플러그를 받는 소켓 자리 (윗판 위). 충전 소켓은 그 밑 바닥 판</text>
+<text x='876.0' y='314.0' font-size='12' text-anchor='start' fill='#111' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif'>배터리 플러그 소켓 (윗판 위). 충전 소켓은 그 밑 바닥 판</text>
 <circle cx='860.0' cy='334.0' r='9.0' fill='#fff' stroke='#c0392b' stroke-width='1.4'/>
 <text x='860.0' y='338.0' font-size='11' text-anchor='middle' fill='#c0392b' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif' font-weight='bold'>12</text>
 <text x='876.0' y='338.0' font-size='12' text-anchor='start' fill='#111' font-family='Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif'>윗판 구멍 22 x 16 둘 (서보 플러그와 선이 올라온다)</text>

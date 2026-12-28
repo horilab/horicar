@@ -11,7 +11,7 @@
 | [intent.md](docs/intent.md) | 사용자의 의도 |
 | [status.md](docs/status.md) | 지금 단계, 할 일 |
 | [design.md](docs/design.md) | 전체 그림: 차의 짜임, 전기 설계 |
-| [stages.md](docs/stages.md) | 보드를 키우는 단계, 주문 전 재기와 검증, 처음 켜는 순서 |
+| [stages.md](docs/stages.md) | 보드를 키우는 단계, 재기, 주문 전 검증, 처음 켜는 순서 |
 | [bom.md](docs/bom.md) | 살 것과 예산 |
 | [decisions/](docs/decisions/) | 결정 기록 |
 
