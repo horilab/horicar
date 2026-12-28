@@ -162,6 +162,45 @@
 				)
 			)
 		)
+		(property "Sim.Library" "led.lib"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ded3d40b-c2d9-4f6e-af18-520d1f0f93d7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Name" "LED_PRACTICE"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "662a509d-db57-4f9d-b31b-0aa8a07c8e95")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99dd272d-9d80-4ce1-9107-9867e31c6f44")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/f138651b-f55d-40ee-91fd-eb33df493325")
 		(sheetname "/")
@@ -281,7 +320,7 @@
 			(size 0.975 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(D1-K)")
+			(net "GND")
 			(pinfunction "K_1")
 			(pintype "passive")
 			(uuid "dbe2088a-40d1-418d-889a-81bc1fb91d17")
@@ -522,6 +561,58 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "cf51c84f-1fb1-420e-962e-8d1bab4e24ce")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1766481b-95a9-4ebc-84b0-099cae14e284")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbdc5a4e-0f9d-4537-a120-984b5c3e79bc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c8f01a34-9ebd-42ec-9ed3-283bbaee3d13")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Sim.Params" "dc=5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "447df80e-6a87-43f3-83fd-9c506b5ca048")
 			(effects
 				(font
 					(size 1 1)
@@ -815,7 +906,7 @@
 			(drill 1.3)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D1-K)")
+			(net "GND")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "72973f50-40ee-47f5-9871-a1b23a57ce66")
@@ -869,22 +960,6 @@
 		)
 	)
 	(segment
-		(start 150.9375 103.27)
-		(end 149.035 105.1725)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(D1-K)")
-		(uuid "2a7a4062-11b8-4c43-ada5-d1d271ea2eb3")
-	)
-	(segment
-		(start 150.9375 97)
-		(end 150.9375 103.27)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(D1-K)")
-		(uuid "5626874c-d3d3-424f-8487-8493de5ac64f")
-	)
-	(segment
 		(start 145.9125 97)
 		(end 149.0625 97)
 		(width 0.2)
@@ -907,6 +982,22 @@
 		(layer "F.Cu")
 		(net "Net-(J1-Pin_1)")
 		(uuid "9c048e25-06c3-4905-a517-ca87d3b11f93")
+	)
+	(segment
+		(start 150.9375 103.27)
+		(end 149.035 105.1725)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "2a7a4062-11b8-4c43-ada5-d1d271ea2eb3")
+	)
+	(segment
+		(start 150.9375 97)
+		(end 150.9375 103.27)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "5626874c-d3d3-424f-8487-8493de5ac64f")
 	)
 	(embedded_fonts no)
 )

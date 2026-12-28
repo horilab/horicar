@@ -653,6 +653,14 @@
     "meta": {
       "version": 1
     },
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
@@ -665,7 +673,7 @@
         "uuid": "2b35ede5-4ece-4b89-a84b-b39058cf4950"
       }
     ],
-    "used_designators": "D1,J1,R1",
+    "used_designators": "#FLG1,#PWR1,D1,J1,R1",
     "variants": []
   },
   "sheets": [

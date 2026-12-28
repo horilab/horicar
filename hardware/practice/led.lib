@@ -1,0 +1,3 @@
+* 연습용 LED 모델. 실제 부품의 datasheet 값이 아니다.
+* 켜지면 양쪽 전압이 약 2 V이고, 전류가 20 mA(ID_MAX)를 넘으면 시뮬레이터가 알린다.
+.model LED_PRACTICE D(IS=2.2e-18 N=2 RS=5 ID_MAX=20m)
