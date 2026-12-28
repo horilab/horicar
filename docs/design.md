@@ -297,7 +297,7 @@ VBAT_SW ─┬─ Q3 (DXL_PWR_EN) ∥ JP5 ── DXL_VDD ── J_DXL_L·R·3 (�
 
 | 이름 | 종류 | 핀 | 자리 | 선 |
 | --- | --- | --- | --- | --- |
-| J_PWR | 나사 단자 2P (5.08 mm) | +, − | 앞 오른쪽 | 평소: DC 5.5 × 2.1 소켓이 달린 선. 처음 켤 때: 가진 18 AWG 선과 바나나 플러그로 가변 전원에 |
+| J_PWR | 나사 단자 2P (5.0 mm), MX126-5.0-02P. JLCPCB C5188434, through-hole, "Economic and Standard", 10 A, 선 26 ~ 14 AWG [확인: JLC-P] | +, − | 앞 오른쪽 | 평소: DC 5.5 × 2.1 소켓이 달린 선. 처음 켤 때: 가진 18 AWG 선과 바나나 플러그로 가변 전원에 |
 | J_DXL_L, J_DXL_R | JST B3B-EH-A [확인: X430]. JLCPCB C160259, through-hole, "Economic and Standard" [확인: JLC-P] | 1 GND, 2 VDD, 3 DATA | 왼쪽 변, 오른쪽 변 | 가진 XL430 3핀 케이블 |
 | J_DXL3 | 같은 것 | 같다 | 보드 안쪽 | 빈 자리 |
 | J_CAM | 핀 줄 1 × 6 (2.54 mm) | 5V, GND, SYNC, RX, TX, WAKE | 앞 변 | 양쪽 암 점퍼선 (2.54 mm). S3Bat DIP은 2.54 mm 핀이 박혀 온다 [확인: horibee bom] |
@@ -326,6 +326,8 @@ VBAT_SW ─┬─ Q3 (DXL_PWR_EN) ∥ JP5 ── DXL_VDD ── J_DXL_L·R·3 (�
 - **ROBOTIS 3핀 케이블만 맞는다.** 로봇 팔에 쓰는 Feetech 케이블은 규격이 달라(5264 [확인: horibot hardware]) OpenRB-150의 단자에도 들어가지 않는다 (사용자가 꽂아 봄). 그래서 J_DXL은 XL430에 달린 것과 같은 부품으로 한다. 케이블은 전에 OMX 로봇에 쓰던 것을 쓴다 (사용자, 2026-12-28).
 - **XL330은 꽂지 않는다.** 5 V 모터인데 [확인: horibot hardware] J_DXL에는 배터리 전압이 나온다. 단자가 XL430과 같아서 그냥 꽂힌다 [기억]. J_DXL마다 옆에 silkscreen으로 "XL430"이라고 쓴다.
 
+**J_PWR의 부품은 KiCad에 같은 제품의 footprint가 든 것으로 골랐다** (`TerminalBlock_MaiXu_MX126-5.0-02P`). 제조사 도면과 맞대 보니 핀 사이 5.00, 구멍 1.30, 몸통 10.5 × 7.8, 핀에서 몸통 끝까지(왼쪽 3.0, 뒤 4.0)가 모두 같다 [확인: JLC-P의 C5188434 datasheet, 1쪽]. 3D 모델은 KiCad 10.0.9에 없어 3D 뷰어에는 몸통이 나오지 않는다.
+
 **J_CAM과 J_EXP의 핀 차례.** 5 V와 맞닿은 핀은 모두 GND다. 점퍼선 하나를 한 칸 밀려 꽂아도 5 V가 3.3 V 부품에 바로 닿지 않는다. S3Bat 쪽은 5VIN 옆이 3V3라 [확인: horibee design] 꽂기 전에 멀티미터로 본다 ([처음 켜는 순서](stages.md#4-처음-켜는-순서-bring-up)).
 
 ### 2.10 점퍼와 test point (처음 켤 때 한 단계씩)
@@ -342,7 +344,7 @@ VBAT_SW ─┬─ Q3 (DXL_PWR_EN) ∥ JP5 ── DXL_VDD ── J_DXL_L·R·3 (�
 - 가장 큰 전류가 지나는 배터리 줄(F1, Q1, Q2)에는 점퍼를 두지 않는다. shunt는 3 A급이다 [기억].
 - 점퍼 자리는 전류를 재는 자리이기도 하다. shunt를 빼고 멀티미터를 전류 모드로 사이에 넣는다.
 - 점퍼는 예비 길이기도 하다. buck이 틀리면 JP1을 빼고 5V 핀에 밖의 5 V를 넣는다. LDO가 틀리면 JP3를 빼고 3V3 핀에 밖의 3.3 V를 넣는다.
-- test point는 핀으로 낸다 (멀티미터 탐침을 대기 쉽다): `GND`(둘 넘게, 보드 양 끝), `VIN`, `VBAT_SW`, `5V`, `5V_SYS`, `3V3`, `DXL_VDD`, `DXL_DATA`. 탐침이 옆 핀과 닿지 않게 전원 핀 사이를 한 칸씩 비운다.
+- test point는 핀으로 낸다 (멀티미터 탐침을 대기 쉽다. 한 칸짜리 핀, JLCPCB C492400, "Economic and Standard" [확인: JLC-P]): `GND`(둘 넘게, 보드 양 끝), `VIN`, `VBAT_SW`, `5V`, `5V_SYS`, `3V3`, `DXL_VDD`, `DXL_DATA`. 탐침이 옆 핀과 닿지 않게 전원 핀 사이를 한 칸씩 비운다.
 
 ### 2.11 보드 크기, 층, JLCPCB 조건
 
@@ -399,7 +401,7 @@ WiFi가 mesh AP를 갈아탈 때 끊길 수 있다. 세 겹으로 막는다.
 | XL430 무부하 속도가 9.0 ~ 12.6 V에서 직선 | 낮은 전압에서 0.2 m/s가 안 나오면 속도를 낮추거나 바퀴를 키운다 |
 | S3Bat이 배터리 없이 5VIN만으로 돈다 | 카메라 보드에 작은 배터리를 달거나 전원 길을 바꾼다 |
 | S3Bat의 G8·G9·G10이 비어 있다 | SYNC와 UART 핀을 바꾼다 (J_CAM은 그대로) |
-| JLCPCB가 2.54 mm 핀 줄과 나사 단자를 조립한다 (JST EH는 확인했다) | 조립하지 않는 것이 있으면 그 부품만 손으로 납땜해야 한다 (납땜을 피하는 것과 부딪힌다. 주문 전에 부품마다 확인한다) |
+| JLCPCB가 2.54 mm 핀 줄을 조립한다 (한 칸짜리 핀, JST EH, 나사 단자는 확인했다) | 조립하지 않는 것이 있으면 그 부품만 손으로 납땜해야 한다 (납땜을 피하는 것과 부딪힌다. 주문 전에 부품마다 확인한다) |
 | edge rail을 좌우 변에 댈 수 있고, antenna가 뒤 변 밖으로 나와도 조립된다 | module을 보드 안으로 6 mm 들이고 antenna 밑의 기판을 파낸다 [확인: HDG-L이 이 길도 적는다] |
 | 서보 플러그와 선이 윗판 구멍과 12 mm 받침 사이로 지나간다 | 받침을 더 높이거나 구멍을 키운다 (차체만 바뀐다) |
 | Goal PWM으로 묶으면 둘 다 멈춰도 배터리 전류가 2.6 A 안이다 | 8 A까지 내는 팩으로 바꾼다 ([0002](decisions/0002-battery.md)) |
@@ -433,7 +435,7 @@ WiFi가 mesh AP를 갈아탈 때 끊길 수 있다. 세 겹으로 막는다.
 - frame과 SYNC 선 사이의 늦음.
 
 **우리 보드의 부품**
-- buck, LDO, P-MOSFET, PTC, IMU, USB-C, 나사 단자, slide switch, buffer의 LCSC 번호, 재고, PCBA Type. TPS54202가 JLCPCB에 있다는 것은 검색 요약으로만 봤다.
+- buck, LDO, P-MOSFET, PTC, IMU, USB-C, slide switch, buffer의 LCSC 번호, 재고, PCBA Type. TPS54202가 JLCPCB에 있다는 것은 검색 요약으로만 봤다.
 - 고를 buck의 EN 핀 기준 전압과, 꺼진 뒤 배터리에서 나가는 전류 (2.4).
 - 74AHCT1G126과 74LVC1G126의 입력 high 기준 (기억으로 적었다).
 - AMS1117의 dropout, 작은 slide switch와 shunt의 전류 등급, SOT-23 P-MOSFET의 저항 (기억).
@@ -472,7 +474,7 @@ WiFi가 mesh AP를 갈아탈 때 끊길 수 있다. 세 겹으로 막는다.
 | JLC-C | JLCPCB PCB capabilities: https://jlcpcb.com/capabilities/pcb-capabilities |
 | JLC-A | JLCPCB PCB assembly capabilities (Economic과 Standard의 조건 표): https://jlcpcb.com/capabilities/pcb-assembly-capabilities |
 | JLC-F | JLCPCB assembly price (2026-10-22 판): https://jlcpcb.com/help/article/pcb-assembly-price |
-| JLC-P | JLCPCB 부품 페이지: https://jlcpcb.com/partdetail/C2913202 (S3-WROOM-1-N16R8), https://jlcpcb.com/partdetail/C160259 (B3B-EH-A), 2.54 mm 핀 줄 |
+| JLC-P | JLCPCB 부품 페이지: https://jlcpcb.com/partdetail/C2913202 (S3-WROOM-1-N16R8), https://jlcpcb.com/partdetail/C160259 (B3B-EH-A), https://jlcpcb.com/partdetail/C5188434 (나사 단자 MX126-5.0-02P), https://jlcpcb.com/partdetail/C23162 (저항 4.7k), https://jlcpcb.com/partdetail/C2286 (빨간 LED), https://jlcpcb.com/partdetail/C492400 (한 칸짜리 핀 PZ254V-11-01P), 2.54 mm 핀 줄 |
 | VINS | Wu, Guo, Georgiou, Roumeliotis, "VINS on Wheels", ICRA 2017, doi:10.1109/ICRA.2017.7989603 |
 | BP | Bluepad32가 받는 게임패드 표: https://github.com/ricardoquesada/bluepad32/blob/main/docs/supported_gamepads.md |
 | LC | Coms LC3095 판매 글 (디바이스마트): https://www.devicemart.co.kr/goods/view?no=10826169, 제조사 글: https://comsmart.co.kr/cmart/shop/item.php?it_id=1474624396 |

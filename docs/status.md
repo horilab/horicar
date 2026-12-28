@@ -4,15 +4,16 @@
 
 - 큰 그림에 horibot도 들어가는지는 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 "더 논의할 것"에서 묻는다.
 
-## 지금 단계: 단계 0, 회로도까지 그렸다 (2026-12-28)
+## 지금 단계: 단계 0, 회로도를 끝냈고 기판을 시작한다 (2026-12-28)
 
 본 보드 프로젝트 `hardware/main-board`를 만들고 단계 0의 회로도를 그렸다 (사용자). 맨 앞 장에는 상자 `power-input` 하나가 있고, 회로는 그 장(`power-input.kicad_sch`)에 있다. ERC 위반은 0이다.
 
 - 회로: 나사 단자 `J1`(1번이 +) → 저항 `R1`(4.7k) → LED `D2` → GND. `J1` 1번의 줄 이름은 전역 라벨 `VIN`이고, 테스트 포인트 `TP1`이 달려 있다.
 - 부품 이름은 KiCad가 붙인 번호(`J1`)로 두고, 설계 문서의 이름(`J_PWR`)은 값에 적는다.
-- `R1`이 4.7k인 까닭: 배터리가 가득 찬 12.6 V에서 2.3 mA, 0.02 W다. 연습에서 쓴 1k면 0.11 W라 작은 저항의 한계(보통 0.1 W [기억])를 넘는다.
+- `R1`이 4.7k인 까닭: 배터리가 가득 찬 12.6 V에서 2.3 mA, 0.02 W다. 연습에서 쓴 1k면 0.11 W라 고른 저항의 한계(0.1 W)를 넘는다.
 - LED는 지금 스위치 앞이라 전원을 꽂으면 늘 켜진다. 단계 3에서 3.3 V 쪽으로 옮기고 저항 값을 다시 정한다.
-- 단계 0에서 남은 것: 부품마다 JLCPCB 번호(`LCSC` field)와 footprint, 기판 설정에 JLCPCB 규칙, 배치와 배선, DRC, gerber. 부품 번호는 JLCPCB 사이트에서 찾아야 하고, 찾아봐도 되는지 사용자에게 물어 둔 상태다.
+- 부품 넷에 footprint와 JLCPCB 번호(`LCSC` field)를 적었다. 넷 다 재고가 2만 개를 넘고 JLCPCB가 조립한다 (2026-12-28 확인).
+- 단계 0에서 남은 것: 기판 설정에 JLCPCB 규칙, 배치와 배선, DRC, gerber.
 
 그 전에 작은 연습 회로(`hardware/practice`)로 회로도부터 gerber와 시뮬레이션까지 한 바퀴를 돌았다. 주문하지 않는다 ([hardware](../hardware/README.md)). 시뮬레이션 방법과 조심할 것은 [주문 전 검증](stages.md#3-주문-전-검증)의 5에 있다.
 
@@ -21,7 +22,7 @@
 설계와 레포 구조를 정했다. [단계](stages.md)대로 하나씩 그린다.
 
 - 정한 것은 [전체 그림](design.md), [살 것과 예산](bom.md), [0001](decisions/0001-mcu-and-assembly.md)(칩과 조립), [0002](decisions/0002-battery.md)(배터리), [0003](decisions/0003-wheel-motor.md)(바퀴 모터)에 있다. 아직 아무것도 사지 않았다.
-- `hardware/`를 푸시하면 자동 검사가 돈다 ([hardware](../hardware/README.md)). 같은 이미지로 PC에서 KiCad 데모를 돌려 일부러 낸 실수(지운 선, 지운 배선)를 잡는 것을 보았다. GitHub에서 우리 프로젝트로 도는 것은 단계 0에서 처음 본다.
+- `hardware/`를 푸시하면 자동 검사가 돈다 ([hardware](../hardware/README.md)). 같은 이미지로 PC에서 KiCad 데모를 돌려 일부러 낸 실수(지운 선, 지운 배선)를 잡는 것을 보았다. GitHub에서 본 보드의 회로도 검사가 통과하는 것도 보았다 (2026-12-28). 기판 검사와 JLCPCB 파일은 기판에 부품을 놓은 뒤부터 나온다.
 - KiCad 10.0.9를 쓴다. 다른 PC도 10.0 판으로 맞춘다.
 - XL430 horn은 있는지 확인이 필요하다 ([design 1.3](design.md#13-바퀴를-무엇에-다는가-horn이-없으면)).
 
