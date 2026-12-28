@@ -82,15 +82,15 @@
 			(subtractmaskfromsilk no)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "")
+			(outputdirectory "build/gerber/")
 		)
 	)
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "0f736af9-a90c-4ab4-a7ac-f4695e34c2b0")
-		(at 144.245 97.14)
+		(at 150 97 180)
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D1"
@@ -150,7 +150,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -175,14 +175,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -1.685 -0.96)
-			(end -1.685 0.96)
+			(start 1 -0.96)
+			(end -1.685 -0.96)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cf22c938-526a-47cc-b9ba-a98df327d5bb")
+			(uuid "560f0771-d4c7-4f09-88e8-7ff5780466d2")
 		)
 		(fp_line
 			(start -1.685 0.96)
@@ -195,14 +195,14 @@
 			(uuid "203a0f2e-9979-4daa-96f7-724a345bf294")
 		)
 		(fp_line
-			(start 1 -0.96)
-			(end -1.685 -0.96)
+			(start -1.685 -0.96)
+			(end -1.685 0.96)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "560f0771-d4c7-4f09-88e8-7ff5780466d2")
+			(uuid "cf22c938-526a-47cc-b9ba-a98df327d5bb")
 		)
 		(fp_rect
 			(start -1.68 -0.95)
@@ -216,34 +216,14 @@
 			(uuid "da47929f-b18e-4b2a-ae5a-3223f7a1f5fe")
 		)
 		(fp_line
-			(start -1 -0.3)
-			(end -1 0.6)
+			(start 1 0.6)
+			(end 1 -0.6)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "66d4219b-e5b4-4cec-8c63-48b32d61edc4")
-		)
-		(fp_line
-			(start -1 0.6)
-			(end 1 0.6)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "839e2a1d-c968-429a-9b8a-af84bed8c741")
-		)
-		(fp_line
-			(start -0.7 -0.6)
-			(end -1 -0.3)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "b9b04256-df06-4985-9e4d-607168109d5b")
+			(uuid "263df472-f705-4dc8-9250-57241d654c25")
 		)
 		(fp_line
 			(start 1 -0.6)
@@ -256,14 +236,34 @@
 			(uuid "59292c5c-dbf3-4fc4-9c95-8d9e8f540c34")
 		)
 		(fp_line
-			(start 1 0.6)
-			(end 1 -0.6)
+			(start -0.7 -0.6)
+			(end -1 -0.3)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "263df472-f705-4dc8-9250-57241d654c25")
+			(uuid "b9b04256-df06-4985-9e4d-607168109d5b")
+		)
+		(fp_line
+			(start -1 0.6)
+			(end 1 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "839e2a1d-c968-429a-9b8a-af84bed8c741")
+		)
+		(fp_line
+			(start -1 -0.3)
+			(end -1 0.6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "66d4219b-e5b4-4cec-8c63-48b32d61edc4")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 0)
@@ -277,7 +277,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.9375 0)
+			(at -0.9375 0 180)
 			(size 0.975 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -287,7 +287,7 @@
 			(uuid "dbe2088a-40d1-418d-889a-81bc1fb91d17")
 		)
 		(pad "2" smd roundrect
-			(at 0.9375 0)
+			(at 0.9375 0 180)
 			(size 0.975 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -312,7 +312,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "8c91177a-c8b6-454b-9a99-a8d6b3f170e0")
-		(at 148.655 97.095)
+		(at 145 97)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
@@ -470,7 +470,7 @@
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "fc4bdc3d-32e1-4fd3-8ad8-9f415b5229a5")
-		(at 145.565 89.735)
+		(at 143.955 105.1725)
 		(descr "Terminal Block Phoenix MKDS-1,5-2-5.08, 2 pins, pitch 5.08mm, size 10.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J1"
@@ -843,6 +843,70 @@
 		(fill no)
 		(layer "Edge.Cuts")
 		(uuid "6abb5cc3-c559-4366-b83d-b9e61d8300eb")
+	)
+	(gr_text "+"
+		(at 139 109 0)
+		(layer "F.SilkS")
+		(uuid "4f8b0982-d296-4aa3-a1c6-b6fa88fa009b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "-"
+		(at 152.5 109.5 0)
+		(layer "F.SilkS")
+		(uuid "1fbc70d5-908e-445a-bbbd-9731202b142f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(segment
+		(start 150.9375 103.27)
+		(end 149.035 105.1725)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(D1-K)")
+		(uuid "2a7a4062-11b8-4c43-ada5-d1d271ea2eb3")
+	)
+	(segment
+		(start 150.9375 97)
+		(end 150.9375 103.27)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(D1-K)")
+		(uuid "5626874c-d3d3-424f-8487-8493de5ac64f")
+	)
+	(segment
+		(start 145.9125 97)
+		(end 149.0625 97)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(D1-A)")
+		(uuid "714f0c02-d18e-4304-843f-d737fb23816c")
+	)
+	(segment
+		(start 143.955 105.1725)
+		(end 143.955 97.1325)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(J1-Pin_1)")
+		(uuid "140965f3-9112-4c26-abd8-9d1744017830")
+	)
+	(segment
+		(start 143.955 97.1325)
+		(end 144.0875 97)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(J1-Pin_1)")
+		(uuid "9c048e25-06c3-4905-a517-ca87d3b11f93")
 	)
 	(embedded_fonts no)
 )
