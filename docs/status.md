@@ -2,7 +2,6 @@
 
 ## 더 논의할 것
 
-- 배터리를 LC3094에서 [LC3095](https://www.devicemart.co.kr/goods/view?no=10826169)로 바꿀지 (Claude 추천). 전지와 성능, 값(27,060원)이 같고, 충전 소켓이 플러그와 따로 선에 달려 있어 차체 바깥벽에 고정하기 쉽다. 아직 사지 않았다.
 - 큰 그림에 horibot도 들어가는지는 horibee [진행 상황](https://github.com/horilab/horibee/blob/main/docs/status.md)의 "더 논의할 것"에서 묻는다.
 
 ## 지금 단계: KiCad 연습을 마쳤고, 다음은 단계 0 (2026-12-28)
