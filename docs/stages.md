@@ -11,8 +11,8 @@
 | 단계 | 그리는 것 | 배우는 것 |
 | --- | --- | --- |
 | 0. KiCad 한 바퀴 | J_PWR(나사 단자) + 저항 + LED + test point 하나. 회로도 → footprint → 배치·배선 → DRC → gerber. 프로젝트에 JLCPCB 규칙([design 2.11])과 hierarchical sheet 틀, 줄 이름([design 2.1])을 넣는다. 자동 검사([hardware](../hardware/README.md))를 처음 돌린다 | KiCad의 흐름, symbol과 footprint의 관계, design rule, 줄 이름으로 장을 잇는 법 |
-| 1. 전원 입력 | 배터리를 잇는 길([design 2.9])을 정한다. J_PWR, F1(PTC), Q1·Q2 + SW1, test point `VIN`·`VBAT_SW`. ngspice로 거꾸로 물렸을 때와 켤 때의 전류를 본다. **볼 것:** Q1·Q2의 gate–source 전압이 한계 안인지 (배터리 12.6 V가 그대로 걸린다) | fuse의 hold와 trip, P-MOSFET이 스위치가 되는 까닭, gate 전압, 켤 때 몰리는 전류 |
-| 2. 5 V buck | JP1, buck IC, inductor, 캐패시터, feedback 저항, test point `5V` | buck이 전압을 내리는 원리, datasheet로 부품 값을 세는 법, datasheet의 배치 그림이 중요한 까닭 |
+| 1. 전원 입력 | 배터리를 잇는 길([design 2.9])을 정한다. J_PWR, F1(PTC), Q1·Q2 + SW1, test point `VIN`·`VBAT_SW`. ngspice로 거꾸로 물렸을 때와 켤 때의 전류를 본다. **볼 것 둘:** (1) Q1·Q2의 gate–source 전압이 한계 안인지 (배터리 12.6 V가 그대로 걸린다). (2) SW1을 껐을 때 새는 전류가 10 µA 아래인지 (배터리를 꽂아 둔다, [design 2.4]) | fuse의 hold와 trip, P-MOSFET이 스위치가 되는 까닭, gate 전압, 켤 때 몰리는 전류 |
+| 2. 5 V buck | JP1, buck IC, inductor, 캐패시터, feedback 저항, test point `5V`. **정할 것:** 켠 채 잊어도 배터리가 상하기 전에 스스로 꺼지는 전압과 그 회로 ([design 2.4]) | buck이 전압을 내리는 원리, datasheet로 부품 값을 세는 법, datasheet의 배치 그림이 중요한 까닭 |
 | 3. 3.3 V LDO | JP2, D1·D2, LDO, JP3, decoupling, test point `5V_SYS`·`3V3` | LDO와 dropout, 열 셈, diode로 전원 둘을 합치기, decoupling 캐패시터가 하는 일 |
 | 4. ESP32-S3 최소 회로 | module, EN RC + 버튼, BOOT 버튼, strapping pin, USB-C(CC 저항, ESD, 직렬 저항 자리), J_DBG, LED | reset과 boot mode, strapping pin, USB-C가 5 V를 받는 법, ESD 보호 |
 | 5. XL430 통신 | 보내기·받기 buffer, pull-up, 직렬 저항, Q3 + JP5, J_DXL_L·R·3, test point `DXL_VDD`·`DXL_DATA`. **볼 것 둘:** (1) DXL_TX_EN이 high인 동안 받기 buffer가 꺼져 DXL_RXD가 떠 있다. DXL_RXD에 3.3 V pull-up을 단다. (2) Q3의 source가 배터리 전압이라 3.3 V GPIO로는 gate를 끌 수 없다. 작은 N-MOSFET이나 NPN으로 gate를 당기고, Q3의 gate–source 한계를 본다 | half-duplex, 3-state buffer, logic level과 입력 high 기준, 높은 쪽 전원을 낮은 전압 신호로 끊는 법 |
@@ -24,7 +24,7 @@
 
 단계 0에서 그린 것(J_PWR, LED, test point)은 버리지 않고 본 보드의 한 부분이 된다.
 
-단계에서 정할 것 (전체 그림을 막지 않는다): module의 flash·PSRAM 크기(단계 4, 재고로), buck·LDO·MOSFET·PTC의 부품 번호(단계 1 ~ 3), IMU(단계 6. 후보: ICM-42688-P, LSM6DSR, BMI270, QMI8658A. 3.3 V, SPI, data-ready 핀이 있고 JLCPCB 재고가 있는 것), edge rail을 누가 그리는지(단계 7), 카메라 기울기와 회전 상한(실제 영상으로).
+단계에서 정할 것 (전체 그림을 막지 않는다): module의 flash·PSRAM 크기(단계 4, 재고로), buck·LDO·MOSFET·PTC의 부품 번호(단계 1 ~ 3), IMU(단계 6. 후보: ICM-42688-P, LSM6DSR, BMI270, QMI8658A. 3.3 V, SPI, data-ready 핀이 있고 JLCPCB 재고가 있는 것), 상태 LED의 수와 색(단계 6. 지금은 전원 LED 하나와 `LED_STATUS` 하나), edge rail을 누가 그리는지(단계 7), 카메라 기울기와 회전 상한(실제 영상으로).
 
 견줘 볼 공개 회로 (단계마다, 그리고 마지막 리뷰에서):
 
@@ -87,7 +87,7 @@
 2. DRC: JLCPCB 규칙([design 2.11])을 넣고 오류 0. 이어지지 않은 줄 0.
 3. footprint를 datasheet와 맞대기: 부품마다 1번 핀 자리, 핀 차례, pad 치수, 핀 사이. JLCPCB·LCSC가 주는 footprint를 먼저 쓴다. 표로 남긴다 (부품, datasheet 쪽, 본 사람).
 4. 가진 부품은 실물로: PCB를 종이에 1:1로 뽑아 XL430 케이블 커넥터, USB-C 케이블, 점퍼선, DC 소켓 선(또는 배터리 플러그)을 대 본다.
-5. 전원 회로 SPICE(ngspice): 입력 보호(거꾸로 물리기, 켤 때 전류), 전압 나누기와 ADC 앞 RC, EN의 RC. 부품 모델에 datasheet의 한계값(diode의 `id_max`, MOSFET의 `vgs_max` 같은 것)을 적고 회로도에 글로 `.options warn=1`을 넣으면, 그 값을 넘을 때 시뮬레이터가 알린다 (KiCad 10.0.9의 시뮬레이터에서 LED로 확인, 2026-12-28). buck은 제조사 모델이 ngspice에서 도는지 미확인이라, 안 돌면 datasheet의 식으로 센 값과 제조사 예시 회로를 맞대는 것으로 대신한다. 연습 회로에서 본 조심할 것:
+5. 전원 회로 SPICE(ngspice): 입력 보호(거꾸로 물리기, 켤 때 전류, 껐을 때 전류가 흐르는 길이 없는지), 배터리가 낮을 때 스스로 꺼지기, 전압 나누기와 ADC 앞 RC, EN의 RC. 부품 모델에 datasheet의 한계값(diode의 `id_max`, MOSFET의 `vgs_max` 같은 것)을 적고 회로도에 글로 `.options warn=1`을 넣으면, 그 값을 넘을 때 시뮬레이터가 알린다 (KiCad 10.0.9의 시뮬레이터에서 LED로 확인, 2026-12-28). buck은 제조사 모델이 ngspice에서 도는지 미확인이라, 안 돌면 datasheet의 식으로 센 값과 제조사 예시 회로를 맞대는 것으로 대신한다. 연습 회로에서 본 조심할 것:
    - 한계값을 적지 않은 부품은 한계를 넘어도 알리지 않는다.
    - 부품에 모델 파일을 이으면 심볼 핀과 모델 핀이 번호 순서로 짝지어진다. KiCad의 diode·LED 심볼은 1번이 K인데 SPICE의 diode 모델은 1번이 A라 거꾸로 이어진다. **핀 할당** 탭에서 이름끼리 맞춘다.
    - 회로도에 GND 심볼을 놓는다. 없으면 전압의 기준이 없어 `singular matrix` 경고가 난다.
@@ -118,11 +118,12 @@
 | 차례 | 하는 것 | 재는 것 | 이러면 다음으로 |
 | --- | --- | --- | --- |
 | 0 | 전원 없이 눈으로 본다: 부품 방향, 납 다리, edge rail을 뗀 자리. 멀티미터(저항)로 `VIN`–`GND`, `5V`–`GND`, `3V3`–`GND` | 저항 | 어느 것도 0 Ω 가까이가 아니다 |
-| 1 | 가변 전원 11.1 V, 한계 0.10 A를 J_PWR에 문다 (+와 −를 silkscreen대로). SW1 끔 | 전류, `VBAT_SW` | 1 mA 아래, 0 V |
+| 1 | 가변 전원 11.1 V, 한계 0.10 A를 J_PWR에 문다 (+와 −를 silkscreen대로). SW1 끔. 가변 전원의 전류 표시가 0이면 멀티미터를 µA 전류 모드로 + 선 사이에 넣어 잰다 (가변 전원 표시로는 이만큼 작은 전류가 보이지 않는다). 재고 나면 멀티미터를 뺀다 | 전류, `VBAT_SW` | 10 µA 아래 ([design 2.4]), 0 V |
 | 1b | SW1 켬 | 전류, `VBAT_SW` | 5 mA 아래쯤, 11.1 V에서 0.1 V 안쪽 |
 | 1c | (예비 보드로, 하고 싶으면) 전원을 거꾸로 문다, 한계 0.05 A | 전류 | 1 mA 아래 |
 | 2 | SW1 끄고 JP1 꽂고 켬 | `5V`, 전류 | 4.85 ~ 5.15 V, 20 mA 아래쯤 |
-| 2b | 가변 전원을 9.0 → 12.6 V로 천천히 | `5V` | 내내 4.85 ~ 5.15 V |
+| 2b | 가변 전원을 9.9 → 12.6 V로 천천히 | `5V` | 내내 4.85 ~ 5.15 V |
+| 2c | 가변 전원을 9.9 V에서 천천히 내렸다가 다시 올린다 | `5V`가 꺼지는 전압과 다시 켜지는 전압, 꺼졌을 때 전류 | 단계 2에서 정한 값대로다 |
 | 3 | 끄고 JP2 꽂고 켬 (JP3는 아직) | `5V_SYS`, LDO 출력 쪽 JP3 핀 | 4.4 ~ 4.8 V쯤, 3.20 ~ 3.40 V |
 | 4 | 끄고 JP3 꽂고 한계를 0.30 A로 올려 켬 | `3V3`, 전류 | 3.20 ~ 3.40 V, 수십 mA쯤. 전원 LED가 켜진다 |
 | 4b | USB를 PC에 꽂음 | PC의 장치 목록 | USB JTAG/serial 장치가 보인다. LED를 깜빡이는 펌웨어가 올라간다 |
@@ -138,7 +139,7 @@
 | 8b | SW1을 끈 채 배터리를 꽂는다. 바퀴를 바닥에서 띄우고 SW1을 켠다 | 배터리 전압 읽은 값 | 멀티미터와 맞는다 |
 | 8c | 바퀴를 띄운 채 앞뒤로, 범퍼를 손으로 누름, WiFi를 끊어 봄 | | 범퍼에 서고, 명령이 끊기면 선다 |
 | 8d | 바닥에 놓고 느리게 → 0.2 m/s. 10분 굴린 뒤 buck과 LDO를 만져 본다 | 열 | 손을 대고 있을 수 있다 |
-| 끝 | SW1을 끄고 배터리 플러그를 뺀다 | | 쓸 때마다 이렇게 한다 ([design 2.4]) |
+| 끝 | SW1을 끈다. 배터리는 꽂아 둔다 | | 1에서 잰 전류가 10 µA 아래일 때만 꽂아 둔다. 아니면 고칠 때까지 플러그를 뺀다 ([design 2.4]) |
 
 [design 1.6]: design.md#16-차체의-큰-꼴과-붙이는-법
 [design 1.7]: design.md#17-매트-가장자리

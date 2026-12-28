@@ -10,7 +10,7 @@
 | 카메라 | M5Stack Stamp-AddOn Cam3660 × 1 | 같다 | $5.50 (M5Stack 판매 글) | 같다 |
 | 모터 시험 보드 | OpenRB-150 하나 더 ([ROBOTIS](https://shop-kr.robotis.com/shop/item.php?it_id=902-0183-000)) | 보드 주문 전에 XL430을 재고 펌웨어를 돌린다. 우리 보드가 안 될 때의 예비 길이기도 하다. XL430 케이블이 그대로 꽂힌다. 가진 것은 젠가 돌림판에 쓴다 | 27,500원 + 배송 3,000원 [확인] | 모터를 시험하기 조금 전. 받는 데 4 ~ 10일 |
 | 우리 보드 | JLCPCB Standard PCBA, 기판 5장, 조립 2장 | 3 | $136 ~ 189 [가정] | [단계 8](stages.md#1-단계) |
-| 배터리 | Coms LC3094 × 1 ([디바이스마트](https://www.devicemart.co.kr/goods/view?no=10826170)) | [0002](decisions/0002-battery.md) | 27,060원 [확인] | 처음 켜기 조금 전. 준비 2 ~ 3일 |
+| 배터리 | Coms LC3094 × 1 ([디바이스마트](https://www.devicemart.co.kr/goods/view?no=10826170)) | [0002](decisions/0002-battery.md) | 27,060원 [확인] | 처음 켜기 조금 전. 준비 2 ~ 3일. 사기 전에 판매자에게 둘을 묻는다 ([design 4](design.md#4-확인하지-못한-것)) |
 | 충전기 | Coms IB703 × 1 ([디바이스마트](https://www.devicemart.co.kr/goods/view?no=1327767)) | [0002](decisions/0002-battery.md) | 20,020원 + 배송 2,700원 [확인] | 배터리와 함께 |
 | 배터리 선 | DC 5.5 × 2.1 소켓 + 맨 선 | 나사 단자에 문다. 보드에 DC jack을 두면 필요 없다 ([design 2.9](design.md#29-커넥터)) | 1천 원쯤 [가정] | 단계 1에서 정한 뒤 |
 | ball caster | Pololu 954, 3/4" 플라스틱 공 ([디바이스마트](https://www.devicemart.co.kr/goods/view?no=15230045)) | 높이 23 ~ 30 mm를 같이 오는 받침으로 맞춰 판 밑 26 mm에 든다. #2나 M2 나사로 단다 [기억] | 9,680원 [확인] | 차체를 그릴 때. 준비 1주일 (해외) |
